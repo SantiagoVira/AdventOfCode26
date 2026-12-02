@@ -13,9 +13,11 @@ for i in range(len(data)):
     prev_idx = pattern.index('r' if i == 0 else data[i - 1])
     ans1 += pattern.index(data[i], prev_idx + 1) - prev_idx
 
-# Assume the pattern has all the letters.
-# At every point, you go to the same value, which is worth 6 moves.
-# There will be 5 instances which are only worth 5 moves, not 6.
+'''
+Switching from violet to blue would count as -1 from the 6 * len, and then from blue to green would be another -1, which is equivalent to switching from violet to green directly with -2
+so i think 6 * len - 5 will always work because starting on reds the optimal solution is always to proceed to the same color, or keep going down the fewest steps you can go, which will always sum to a loss of 5
+i lied it will always be 6 * len - (the greatest index in 'rvbgyo' of a letter that also exists in your pattern, for example if theres all reds you will never need to take a step down, so it would be 6 * len - 0, and if there were no 'o's in your pattern, you would only ever need to step down 4 times, not 5
+'''
 ans2 = 6 * len(data) - 5
 
 print(ans1, ans2)
