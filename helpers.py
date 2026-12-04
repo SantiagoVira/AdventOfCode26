@@ -59,12 +59,20 @@ def check_list2d(mat: List[List[T]], x: int, y: int, target: T) -> bool:
     return y in range(len(mat)) and x in range(len(mat[y])) and mat[y][x] == target
 
 
+def coordinate_in_bounds(x: int, y: int, w: int, h=-1) -> bool:
+    if h == -1:
+        h = w
+
+    return x in range(w) and y in range(h)
+
+
 def cardinal_moves_indicies(w: int, h: int, x: int, y: int, include_all: bool = False, factor: int = 1) -> List[Tuple[int, int]]:
     moves = [(0, -1), (1, 0), (0, 1), (-1, 0)]
     final = []
     for m in moves:
-        if include_all or (m[0] * factor + x in range(w) and m[1] * factor + y in range(h)):
-            final.append((m[0] * factor + x, m[1] * factor + y))
+        px, py = m[0] * factor + x, m[1] * factor + y
+        if include_all or coordinate_in_bounds(px, py, w, h):
+            final.append((px, py))
 
     return final
 
@@ -73,8 +81,9 @@ def diagonal_moves_indices(w: int, h: int, x: int, y: int, include_all: bool = F
     moves = [(1, -1), (1, 1), (-1, 1), (-1, -1)]
     final = []
     for m in moves:
-        if include_all or (m[0] + x in range(w) and m[1] + y in range(h)):
-            final.append((m[0] + x, m[1] + y))
+        px, py = m[0] + x, m[1] + y
+        if include_all or coordinate_in_bounds(px, py, w, h):
+            final.append((px, py))
 
     return final
 
@@ -83,7 +92,8 @@ def omni_moves_indicies(w: int, h: int, x: int, y: int, include_all: bool = Fals
     final = []
     for dx in range(-1, 2):
         for dy in range(-1, 2):
-            if include_all or ((dy != 0 or dx != 0) and x + dx in range(w) and y + dy in range(h)):
-                final.append((x + dx, y + dy))
+            px, py = x + dx, y + dy
+            if include_all or ((dy != 0 or dx != 0) and coordinate_in_bounds(px, py, w, h)):
+                final.append((px, py))
 
     return final
