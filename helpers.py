@@ -8,6 +8,7 @@ import heapq
 import numpy as np
 import os
 from operator import mul
+from scipy import linalg
 
 
 T = TypeVar('T')
